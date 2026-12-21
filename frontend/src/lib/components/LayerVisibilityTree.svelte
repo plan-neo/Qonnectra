@@ -60,6 +60,8 @@
 		wmsSources?: WMSSource[];
 		projectId?: string;
 		mobileOpacitySlider?: MobileOpacitySliderConfig | null;
+		/** Transparency of the base map, shown when the OpenStreetMap entry is expanded. */
+		baseOpacitySlider?: MobileOpacitySliderConfig | null;
 		onLayerVisibilityChanged?: (e: {
 			layerId: string;
 			visible: boolean;
@@ -92,6 +94,7 @@
 		wmsSources = [],
 		projectId = '',
 		mobileOpacitySlider = null,
+		baseOpacitySlider = null,
 		onLayerVisibilityChanged = () => {},
 		onNodeTypeVisibilityChanged = () => {},
 		onTrenchTypeVisibilityChanged = () => {},
@@ -116,6 +119,7 @@
 
 	const layerVisibility = new SvelteMap<string, LayerVisibilityInfo>();
 	let isNodeSubtypesExpanded = $state(false);
+	let isBaseOpacityExpanded = $state(false);
 	let isTrenchSubtypesExpanded = $state(false);
 	let isAreaSubtypesExpanded = $state(false);
 
@@ -1161,6 +1165,20 @@
 									<IconChevronRight size="14" class="text-surface-900-100" />
 								{/if}
 							</button>
+						{:else if layerId === 'osm-base-layer' && baseOpacitySlider}
+							<button
+								class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-200-700 transition-colors shrink-0"
+								onclick={() => (isBaseOpacityExpanded = !isBaseOpacityExpanded)}
+								aria-label={isBaseOpacityExpanded ? m.tooltip_collapse() : m.tooltip_expand()}
+								aria-expanded={isBaseOpacityExpanded}
+								{@attach tooltip(m.tooltip_opacity_slider())}
+							>
+								{#if isBaseOpacityExpanded}
+									<IconChevronDown size="14" class="text-surface-900-100" />
+								{:else}
+									<IconChevronRight size="14" class="text-surface-900-100" />
+								{/if}
+							</button>
 						{:else}
 							<span class="w-5 h-5 shrink-0"></span>
 						{/if}
@@ -1353,6 +1371,20 @@
 									</button>
 								</div>
 							{/each}
+						</div>
+					{/if}
+
+					<!-- Base map transparency -->
+					{#if layerId === 'osm-base-layer' && isBaseOpacityExpanded && baseOpacitySlider}
+						<div class="ml-6 mt-1 mb-1 border-l-2 border-surface-200-700 pl-2 pr-1">
+							<OpacitySlider
+								minOpacity={baseOpacitySlider.minOpacity}
+								maxOpacity={baseOpacitySlider.maxOpacity}
+								stepOpacity={baseOpacitySlider.stepOpacity}
+								opacity={baseOpacitySlider.opacity}
+								onChange={baseOpacitySlider.onChange}
+								compact
+							/>
 						</div>
 					{/if}
 				</div>

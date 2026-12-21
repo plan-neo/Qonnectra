@@ -36,7 +36,6 @@
 
 	import LayerVisibilityTree from './LayerVisibilityTree.svelte';
 	import MapContextMenu from './MapContextMenu.svelte';
-	import OpacitySlider from './OpacitySlider.svelte';
 	import SearchPanel from './SearchPanel.svelte';
 
 	interface LayerVisibilityInfo {
@@ -566,18 +565,16 @@
 					onLabelVisibilityChanged={handleLabelVisibilityChange}
 					onZoomToExtent={handleZoomToExtent}
 					onWMSLayerVisibilityChanged={handleWMSLayerVisibilityChange}
+					baseOpacitySlider={showOpacitySlider
+						? {
+								minOpacity: opacitySliderConfig.minOpacity,
+								maxOpacity: opacitySliderConfig.maxOpacity,
+								stepOpacity: opacitySliderConfig.stepOpacity,
+								opacity: currentLayerOpacity,
+								onChange: handleOpacitySliderChange
+							}
+						: null}
 				/>
-			{/if}
-			{#if showOpacitySlider && map}
-				<div class="opacity-slider-compact">
-					<OpacitySlider
-						minOpacity={opacitySliderConfig.minOpacity}
-						maxOpacity={opacitySliderConfig.maxOpacity}
-						stepOpacity={opacitySliderConfig.stepOpacity}
-						opacity={currentLayerOpacity}
-						onChange={handleOpacitySliderChange}
-					/>
-				</div>
 			{/if}
 		</div>
 		<!-- Map: Map canvas - compact variant -->
@@ -599,21 +596,6 @@
 			</MapContextMenu>
 		{:else}
 			<div class="map" bind:this={container}></div>
-		{/if}
-
-		<!-- Map: Opacity slider - fullscreen variant (desktop only, mobile is in layer sheet) -->
-		{#if showOpacitySlider && map}
-			<div
-				class="hidden desktop:block absolute desktop:top-auto desktop:right-auto desktop:left-4 desktop:bottom-5 z-10 desktop:max-w-70"
-			>
-				<OpacitySlider
-					minOpacity={opacitySliderConfig.minOpacity}
-					maxOpacity={opacitySliderConfig.maxOpacity}
-					stepOpacity={opacitySliderConfig.stepOpacity}
-					opacity={currentLayerOpacity}
-					onChange={handleOpacitySliderChange}
-				/>
-			</div>
 		{/if}
 
 		<!-- Map: Search panel - fullscreen variant (desktop) -->
@@ -689,6 +671,15 @@
 					onLabelVisibilityChanged={handleLabelVisibilityChange}
 					onZoomToExtent={handleZoomToExtent}
 					onWMSLayerVisibilityChanged={handleWMSLayerVisibilityChange}
+					baseOpacitySlider={showOpacitySlider
+						? {
+								minOpacity: opacitySliderConfig.minOpacity,
+								maxOpacity: opacitySliderConfig.maxOpacity,
+								stepOpacity: opacitySliderConfig.stepOpacity,
+								opacity: currentLayerOpacity,
+								onChange: handleOpacitySliderChange
+							}
+						: null}
 					mobileOpacitySlider={showOpacitySlider
 						? {
 								minOpacity: opacitySliderConfig.minOpacity,
@@ -731,10 +722,5 @@
 		display: flex;
 		flex-direction: column;
 		flex-shrink: 0;
-	}
-
-	/* Opacity slider wrapper - compact variant */
-	.opacity-slider-compact {
-		width: 100%;
 	}
 </style>
