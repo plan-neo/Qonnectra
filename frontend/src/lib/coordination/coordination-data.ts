@@ -110,6 +110,8 @@ export interface ConstructionSite {
 
 export interface SiteOverview {
 	uuid: string;
+	/** Metres of asbestos cement water pipes inside the site. */
+	asbestos_length?: number;
 	lengths: Record<Utility, number>;
 	open_incidents: number;
 	conflicts: {

@@ -9,6 +9,7 @@ import VectorSource from 'ol/source/Vector.js';
 import { Circle, Fill, RegularShape, Stroke, Style, Text } from 'ol/style.js';
 
 import { ensureFreshSession } from '$lib/utils/sessionKeepAlive';
+import { ASBESTOS_COLOR, isAsbestos } from '$lib/water/asbestos';
 
 import { DEFAULT_WATER_STYLES, WATER_LINE_KEYS } from './waterStyles';
 
@@ -71,7 +72,7 @@ export function pipeStyle(
 	feature: FeatureLike,
 	resolution: number,
 	config: WaterStyleConfig = DEFAULT_WATER_STYLES
-): Style {
+): Style | Style[] {
 	const props = feature.getProperties();
 	const key = (WATER_LINE_KEYS as readonly string[]).includes(props.function as string)
 		? (props.function as WaterLineKey)
@@ -85,6 +86,28 @@ export function pipeStyle(
 	const planned = isPlanned(props);
 	const stroke = () =>
 		new Stroke({ color: look.color, width: look.width, lineDash: planned ? [8, 6] : undefined });
+	if (isAsbestos(props.material_name)) {
+		// Asbestos cement: warning casing and a warning label close up.
+		const casing = cachedStyle(
+			`az-casing|${look.width}`,
+			() =>
+				new Style({
+					stroke: new Stroke({ color: ASBESTOS_COLOR, width: look.width + 6, lineDash: [10, 6] }),
+					zIndex: -1
+				})
+		);
+		const main = new Style({
+			stroke: stroke(),
+			text:
+				atZoom(resolution, 17) && key !== 'service'
+					? label(`⚠ AZ${parts.length ? ' ' + parts[0] : ''}`, {
+							placement: 'line',
+							offsetY: -(look.width + 8)
+						})
+					: undefined
+		});
+		return [casing, main];
+	}
 	if (!(config.labels && atZoom(resolution, 18) && key !== 'service' && parts.length)) {
 		return cachedStyle(
 			`pipe|${look.color}|${look.width}|${planned}`,
@@ -219,7 +242,10 @@ export function connectionStyle(
 	});
 }
 
-const STYLES: Record<WaterKind, (f: FeatureLike, r: number, c: WaterStyleConfig) => Style> = {
+const STYLES: Record<
+	WaterKind,
+	(f: FeatureLike, r: number, c: WaterStyleConfig) => Style | Style[]
+> = {
 	pipe: pipeStyle,
 	fitting: fittingStyle,
 	structure: structureStyle,

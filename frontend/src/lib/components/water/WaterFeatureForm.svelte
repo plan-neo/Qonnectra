@@ -5,6 +5,7 @@
 
 	import AttributeList from '$lib/components/AttributeList.svelte';
 	import MessageBox from '$lib/components/MessageBox.svelte';
+	import AsbestosWarning from '$lib/components/water/AsbestosWarning.svelte';
 	import { globalToaster } from '$lib/stores/toaster';
 	import { getStatusOptions } from '$lib/remote/conduit/attribute-options.remote';
 	import { remoteErrorMessage } from '$lib/remote/shared/remote-error';
@@ -15,6 +16,7 @@
 		getWaterLookups,
 		updateWaterFeature
 	} from '$lib/remote/water/water.remote';
+	import { isAsbestos } from '$lib/water/asbestos';
 
 	let {
 		kind,
@@ -201,6 +203,9 @@
 	}
 </script>
 
+{#if kind === 'pipe' && isAsbestos(record.material_name)}
+	<AsbestosWarning />
+{/if}
 {#if readonly}
 	<AttributeList rows={readRows()} />
 {:else}

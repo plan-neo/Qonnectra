@@ -1030,12 +1030,47 @@ def build_export(project, networks, area=None, styles=None) -> tuple[bytes, str,
         )
         zf.writestr(
             f"{base}/LIESMICH.txt",
-            _readme(project, networks, area, counts, srid, today),
+            _readme(
+                project,
+                networks,
+                area,
+                counts,
+                srid,
+                today,
+                _asbestos_length(project, area) if "water" in set(networks) else 0.0,
+            ),
         )
     return buf.getvalue(), f"{base}.zip", counts
 
 
-def _readme(project, networks, area, counts, srid, today) -> str:
+def _asbestos_length(project, area) -> float:
+    """Length of asbestos cement water pipes (in the area), in metres."""
+    from django.db.models import Q
+
+    from apps.water.models import WaterPipe
+
+    pipes = WaterPipe.objects.filter(project=project).filter(
+        Q(material__material__icontains="asbest")
+        | Q(material__material__istartswith="AZ")
+    )
+    if area is not None:
+        pipes = pipes.filter(geom__intersects=area)
+    return sum(p.length or p.geom.length for p in pipes)
+
+
+ASBESTOS_WARNING = [
+    "",
+    "!!! WARNHINWEIS ASBESTZEMENT !!!",
+    "------------------------------",
+    "Im Auskunftsbereich liegen Wasserleitungen aus Asbestzement (AZ), zusammen ca. {length} m.",
+    "Arbeiten an AZ-Rohren nur durch sachkundiges Personal nach TRGS 519 (Asbest:",
+    "Abbruch-, Sanierungs- oder Instandhaltungsarbeiten): keine spanende oder",
+    "schleifende Bearbeitung, Staubentwicklung vermeiden, Abfälle als gefährlichen",
+    "Abfall entsorgen. Vor Beginn der Arbeiten den Netzbetreiber informieren.",
+]
+
+
+def _readme(project, networks, area, counts, srid, today, asbestos=0.0) -> str:
     lines = [
         f"Netzauskunft – {project.project}",
         f"Erstellt am {today.strftime('%d.%m.%Y')} mit Qonnectra",
@@ -1068,4 +1103,9 @@ def _readme(project, networks, area, counts, srid, today) -> str:
     lines += [f"{name}: {count}" for name, count in counts.items()] or [
         "(keine Objekte im Bereich)"
     ]
+    if asbestos > 0:
+        lines += [
+            line.format(length=f"{asbestos:,.0f}".replace(",", "."))
+            for line in ASBESTOS_WARNING
+        ]
     return "\r\n".join(lines) + "\r\n"

@@ -5,6 +5,7 @@
 
 	import { completeWaterStyles } from '$lib/map/waterStyles';
 	import { waterStyles } from '$lib/stores/store';
+	import { ASBESTOS_COLOR } from '$lib/water/asbestos';
 
 	let collapsed = $state(false);
 	const styles = $derived(completeWaterStyles($waterStyles));
@@ -48,6 +49,14 @@
 					style:border-color={styles.lines.distribution.color}
 				></span>
 				{m.water_legend_planned()}
+			</li>
+			<li class="flex items-center gap-2">
+				<span
+					class="inline-block h-2.5 w-8 rounded-sm border-2 border-dashed"
+					style:border-color={ASBESTOS_COLOR}
+					style:background={styles.lines.distribution.color}
+				></span>
+				{m.water_legend_asbestos()}
 			</li>
 			{#if styles.points.valve.visible}
 				<li class="flex items-center gap-2">

@@ -282,6 +282,21 @@ def network_lengths_in(project: int, polygon_wkt: str, srid: int) -> dict[str, f
     return result
 
 
+def asbestos_length_in(project: int, area) -> float:
+    """Length of asbestos cement water pipes inside an area, in metres."""
+    sql = """
+        SELECT COALESCE(SUM(ST_Length(ST_Intersection(p.geom, ST_GeomFromEWKT(%(area)s)))), 0)
+        FROM public.water_pipe p
+        JOIN public.water_pipe_material m ON m.id = p.material_id
+        WHERE p.project_id = %(project)s
+          AND (m.material ILIKE '%%asbest%%' OR m.material ILIKE 'AZ%%')
+          AND ST_Intersects(p.geom, ST_GeomFromEWKT(%(area)s))
+    """
+    with connection.cursor() as cursor:
+        cursor.execute(sql, {"project": project, "area": area.ewkt})
+        return round(cursor.fetchone()[0], 1)
+
+
 def _overlaps(a_start: date, a_end: date, b_start: date, b_end: date) -> bool:
     return a_start <= b_end and b_start <= a_end
 
@@ -324,6 +339,7 @@ def site_overview(project: int, proximity: float = 20.0) -> list[dict]:
         result.append(
             {
                 "uuid": str(site.pk),
+                "asbestos_length": asbestos_length_in(project, site.geom),
                 "lengths": network_lengths_in(project, site.geom.wkt, site.geom.srid),
                 "open_incidents": incidents,
                 "conflicts": others,

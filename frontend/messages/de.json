@@ -1419,6 +1419,8 @@
 	"coord_confirm_delete": "Wirklich löschen?",
 	"coord_failed": "Die Anfrage ist fehlgeschlagen.",
 	"nav_analysis": "Analysen",
+	"water_asbestos_title": "Achtung: Asbestzement-Leitung (AZ)",
+	"water_asbestos_text": "Arbeiten nur durch sachkundiges Personal nach TRGS 519. Keine spanende oder schleifende Bearbeitung, Staub vermeiden, Abfall als gefährlichen Abfall entsorgen. Vor Arbeitsbeginn den Netzbetreiber informieren.",
 	"water_legend_asbestos": "Asbestzement (AZ) – Warnhinweis",
 	"coord_asbestos_in_area": "Asbestzement-Leitungen in der Fläche: {length} – TRGS 519 beachten",
 	"settings_general": "Allgemein",

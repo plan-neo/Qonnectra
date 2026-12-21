@@ -429,6 +429,12 @@
 									{#if site.description}<p class="whitespace-pre-line">{site.description}</p>{/if}
 								</div>
 							{/if}
+							{#if info?.asbestos_length}
+								<p class="mt-1 flex items-start gap-1 text-xs font-semibold text-warning-700-300">
+									<IconAlertTriangle class="size-4 shrink-0" />
+									{m.coord_asbestos_in_area({ length: formatMeters(info.asbestos_length) })}
+								</p>
+							{/if}
 							{#if info?.conflicts.length}
 								<p class="mt-1 flex items-start gap-1 text-xs text-error-600-400">
 									<IconAlertTriangle class="size-4 shrink-0" />

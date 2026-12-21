@@ -1,3 +1,4 @@
+import type { Style } from 'ol/style.js';
 import Feature from 'ol/Feature.js';
 import LineString from 'ol/geom/LineString.js';
 import Point from 'ol/geom/Point.js';
@@ -29,7 +30,7 @@ describe('water styles follow the settings', () => {
 		const config = completeWaterStyles({
 			lines: { transport: { color: '#ff0000', width: 9, visible: true } }
 		} as never);
-		const stroke = pipeStyle(pipe, 1, config).getStroke();
+		const stroke = (pipeStyle(pipe, 1, config) as Style).getStroke();
 		expect(stroke?.getColor()).toBe('#ff0000');
 		expect(stroke?.getWidth()).toBe(9);
 	});
@@ -38,7 +39,7 @@ describe('water styles follow the settings', () => {
 		const config = completeWaterStyles({
 			lines: { transport: { visible: false } }
 		} as never);
-		expect(pipeStyle(pipe, 1, config).getStroke()).toBeNull();
+		expect((pipeStyle(pipe, 1, config) as Style).getStroke()).toBeNull();
 	});
 
 	it('picks the point style of a fitting', () => {

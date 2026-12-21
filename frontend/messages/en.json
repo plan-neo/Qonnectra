@@ -1419,6 +1419,8 @@
 	"coord_confirm_delete": "Really delete?",
 	"coord_failed": "The request failed.",
 	"nav_analysis": "Analyses",
+	"water_asbestos_title": "Caution: asbestos cement pipe (AZ)",
+	"water_asbestos_text": "Work only by qualified staff according to TRGS 519. No cutting or grinding, avoid dust, dispose of waste as hazardous waste. Inform the network operator before starting work.",
 	"water_legend_asbestos": "Asbestos cement (AZ) – warning",
 	"coord_asbestos_in_area": "Asbestos cement pipes in the area: {length} – observe TRGS 519",
 	"settings_general": "General",
