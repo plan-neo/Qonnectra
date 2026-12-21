@@ -71,6 +71,13 @@ vi.mock('$lib/stores/toaster', () => ({
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), afterNavigate: vi.fn() }));
 
 vi.mock('$lib/stores/store', () => ({
+	multiLineSettings: {
+		subscribe: (cb: (...args: unknown[]) => unknown) => {
+			cb({ lineWidth: 5, gap: 3, singleWidth: 2 });
+			return () => {};
+		},
+		set: () => {}
+	},
 	globalMapView: {
 		subscribe: (cb: (...args: unknown[]) => unknown) => {
 			cb(false);

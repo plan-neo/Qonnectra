@@ -201,7 +201,8 @@ export function featureParam(kind: string, id: string): string {
  */
 export function openFeature(kind: string, id: string) {
 	const isOpen = page.url.searchParams.has('feature');
-	return setQuery({ feature: featureParam(kind, id) }, { push: !isOpen });
+	// `conduit` names the conduit unfolded in a trench (multi-line click).
+	return setQuery({ feature: featureParam(kind, id), conduit: null }, { push: !isOpen });
 }
 
 /**
@@ -212,7 +213,7 @@ export function openFeature(kind: string, id: string) {
  */
 export function closeFeature() {
 	if (!page.url.searchParams.has('feature')) return Promise.resolve();
-	return setQuery({ feature: null, tab: null });
+	return setQuery({ feature: null, tab: null, conduit: null });
 }
 
 /**

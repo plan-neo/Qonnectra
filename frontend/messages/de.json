@@ -1075,5 +1075,14 @@
 	"valuation_unit_per_piece": "Stück",
 	"valuation_year": "Jahr",
 	"form_sheath_color_none": "– keine –",
-	"form_sheath_color": "Mantelfarbe"
+	"form_sheath_color": "Mantelfarbe",
+	"label_multi_line": "Mehrstrich",
+	"tooltip_multi_line_off": "Zur Einstrichdarstellung zurückkehren",
+	"tooltip_multi_line_on": "Mehrstrichdarstellung einschalten: jeder Rohrverband als eigene Linie",
+	"settings_multi_line_style": "Mehrstrichdarstellung Glasfaser",
+	"settings_multi_line_hint": "Breite der Rohrverbände und Abstand zwischen den Rohren in der Mehrstrichdarstellung der Karte.",
+	"settings_multi_line_width": "Strichbreite",
+	"settings_multi_line_gap": "Abstand",
+	"settings_multi_line_single_width": "Hausanschluss",
+	"tooltip_multi_line_settings": "Breite und Abstand der Mehrstrichdarstellung einstellen"
 }

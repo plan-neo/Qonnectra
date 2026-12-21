@@ -1075,5 +1075,14 @@
 	"valuation_unit_per_piece": "piece",
 	"valuation_year": "Year",
 	"form_sheath_color_none": "– none –",
-	"form_sheath_color": "Sheath colour"
+	"form_sheath_color": "Sheath colour",
+	"label_multi_line": "Multi-line",
+	"tooltip_multi_line_off": "Back to single-line display",
+	"tooltip_multi_line_on": "Show every conduit as its own line",
+	"settings_multi_line_style": "Fibre multi-line display",
+	"settings_multi_line_hint": "Width of the conduit bundles and spacing between the conduits in the multi-line map display.",
+	"settings_multi_line_width": "Line width",
+	"settings_multi_line_gap": "Spacing",
+	"settings_multi_line_single_width": "House connection",
+	"tooltip_multi_line_settings": "Adjust width and spacing of the multi-line display"
 }

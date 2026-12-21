@@ -17,6 +17,7 @@
 
 	import AddressStyleSection from './components/AddressStyleSection.svelte';
 	import ColorStyleSection from './components/ColorStyleSection.svelte';
+	import MultiLineStyleSection from './components/MultiLineStyleSection.svelte';
 	import NodeTypeStyles from './components/NodeTypeStyles.svelte';
 	import SettingsSync from './components/SettingsSync.svelte';
 
@@ -198,6 +199,8 @@
 			<QueryBoundary>
 				<ColorStyleSection kind="area_type" />
 			</QueryBoundary>
+
+			<MultiLineStyleSection />
 
 			<div>
 				<h2 class="text-base/7 font-semibold text-primary-900-100">

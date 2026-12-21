@@ -1,3 +1,4 @@
+import type { MultiLineSettings } from '$lib/map/multiLineSettings';
 import type { WMSSource } from '$lib/utils/wmsApi';
 import type { Writable } from 'svelte/store';
 import { writable } from 'svelte/store';
@@ -8,6 +9,7 @@ import {
 	DEFAULT_SELECTED_COLOR,
 	DEFAULT_TRENCH_COLOR
 } from '$lib/map/defaultColors';
+import { DEFAULT_MULTI_LINE_SETTINGS } from '$lib/map/multiLineSettings';
 
 import { persisted } from './persisted';
 import { session } from './session';
@@ -109,6 +111,12 @@ export const networkSchemaDisplayOptionsExpanded = persisted(
 export const nodeTypeStyles: Writable<
 	Record<string, { color: string; size: number; visible: boolean; shape: 'circle' | 'square' }>
 > = persisted('nodeTypeStyles', {});
+
+/** Line width and spacing of the fibre multi-line display (Mehrstrich). */
+export const multiLineSettings: Writable<MultiLineSettings> = persisted(
+	'multiLineSettings',
+	DEFAULT_MULTI_LINE_SETTINGS
+);
 
 /** Address style - stores color and size for address points. */
 export const addressStyle: Writable<{ color: string; size: number }> = persisted('addressStyle', {

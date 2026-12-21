@@ -9,6 +9,7 @@ from django.urls import include, path, re_path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 
+from .multiline_views import TrenchConduitLinesView
 from .views import (
     AddressViewSet,
     AppLoginView,
@@ -84,10 +85,10 @@ from .views import (
     RoutingView,
     SignalAnalysisView,
     SpatialIntersectView,
+    TileAuthView,
     TraceSearchView,
     TrenchConduitCanvasViewSet,
     TrenchConduitConnectionViewSet,
-    TileAuthView,
     TrenchesNearNodeView,
     TrenchViewSet,
     TypeOfWorkViewSet,
@@ -333,6 +334,11 @@ urlpatterns = [
         "ol_trench_tiles/<int:z>/<int:x>/<int:y>.mvt",
         OlTrenchTileViewSet.as_view(),
         name="ol_trench_tiles",
+    ),
+    path(
+        "trench-conduit-lines/",
+        TrenchConduitLinesView.as_view(),
+        name="trench-conduit-lines",
     ),
     path(
         "ol_area_tiles/<int:z>/<int:x>/<int:y>.mvt",

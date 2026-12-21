@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { MapSelectionManager } from '$lib/classes/MapSelectionManager.svelte';
 	import { getContext } from 'svelte';
+	import { page } from '$app/state';
 	import { Accordion } from '@skeletonlabs/skeleton-svelte';
 	import { IconHighlight, IconMinus, IconPlus } from '@tabler/icons-svelte';
 
@@ -28,6 +29,15 @@
 	const conduits = $derived(await getConduitsInTrench(featureId));
 
 	let openItems = $state<string[]>([]);
+
+	// A click on a conduit line in the multi-line display names the conduit
+	// in `?conduit=`: unfold it (and keep what the user opened by hand).
+	$effect(() => {
+		const wanted = page.url.searchParams.get('conduit');
+		if (!wanted) return;
+		const item = conduits.find((entry) => entry.conduit?.uuid === wanted);
+		if (item && !openItems.includes(item.uuid)) openItems = [...openItems, item.uuid];
+	});
 	let highlightLoading = $state<Record<string, boolean>>({});
 
 	/**
@@ -98,6 +108,31 @@
 					</Accordion.ItemIndicator>
 				</Accordion.ItemTrigger>
 				<Accordion.ItemContent>
+					{@const sheath = item.conduit?.sheath_color}
+					<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm mb-3 break-words">
+						<dt class="text-surface-600-400">{m.form_conduit_type()}</dt>
+						<dd>{item.conduit?.conduit_type?.conduit_type ?? '–'}</dd>
+						<dt class="text-surface-600-400">{m.form_sheath_color()}</dt>
+						<dd class="flex items-center gap-2">
+							{#if sheath?.hex_code}
+								<span
+									class="inline-block size-3.5 rounded-sm border border-surface-500"
+									style:background={sheath.hex_code_secondary
+										? `linear-gradient(90deg, ${sheath.hex_code} 50%, ${sheath.hex_code_secondary} 50%)`
+										: sheath.hex_code}
+								></span>
+							{/if}
+							{sheath?.name_de ?? '–'}
+						</dd>
+						<dt class="text-surface-600-400">{m.form_status()}</dt>
+						<dd>{item.conduit?.status?.status ?? '–'}</dd>
+						<dt class="text-surface-600-400">{m.form_network_level()}</dt>
+						<dd>{item.conduit?.network_level?.network_level ?? '–'}</dd>
+						{#if item.conduit?.outer_conduit}
+							<dt class="text-surface-600-400">{m.form_outer_conduit()}</dt>
+							<dd>{item.conduit.outer_conduit}</dd>
+						{/if}
+					</dl>
 					{#if conduitUuid && openItems.includes(item.uuid)}
 						<QueryBoundary>
 							<MapConduitMicroducts {conduitUuid} />
