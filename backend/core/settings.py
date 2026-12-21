@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "apps.api",
     "apps.water",
     "apps.sewer",
+    "apps.heat",
     "rest_framework",
     "rest_framework.authtoken",
     "dj_rest_auth",

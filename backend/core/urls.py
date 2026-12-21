@@ -27,6 +27,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/water/", include("apps.water.urls")),
     path("api/v1/sewer/", include("apps.sewer.urls")),
+    path("api/v1/heat/", include("apps.heat.urls")),
     path("api/v1/", include(("apps.api.urls", "api"), namespace="v1")),
     path("api/v1/auth/", include("dj_rest_auth.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

@@ -13,6 +13,11 @@ describe('utilityForRoute', () => {
 		expect(utilityForRoute('/project/[projectId=integer]/sewer/flow')).toBe('sewer');
 	});
 
+	it('maps heating pages to heat', () => {
+		expect(utilityForRoute('/project/[projectId=integer]/heat/map')).toBe('heat');
+		expect(utilityForRoute('/project/[projectId=integer]/heat/load')).toBe('heat');
+	});
+
 	it('maps other project pages to fibre', () => {
 		expect(utilityForRoute('/project/[projectId=integer]/map')).toBe('fiber');
 		expect(utilityForRoute('/project/[projectId=integer]/network-schema')).toBe('fiber');

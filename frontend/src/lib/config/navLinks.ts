@@ -8,12 +8,14 @@ import {
 	IconAiGateway,
 	IconAlertTriangle,
 	IconArrowRightToArc,
+	IconBolt,
 	IconBuildings,
 	IconChartArcs,
 	IconClipboardText,
 	IconDroplet,
 	IconDropletExclamation,
 	IconFileText,
+	IconFlame,
 	IconMap2,
 	IconMapPin,
 	IconMapSearch,
@@ -336,6 +338,66 @@ export const navGroups: NavGroup[] = [
 				label: () => m.nav_sewer_flow(),
 				icon: IconRoute,
 				href: (projectId) => resolve('/project/[projectId=integer]/sewer/flow', { projectId })
+			}
+		]
+	},
+	{
+		id: 'heat',
+		utility: 'heat',
+		label: () => m.nav_category_heat(),
+		pinnedToBar: true,
+		links: [
+			{
+				id: 'heat-map',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/map',
+				permissionKey: '/heat/map',
+				label: () => m.nav_heat_map(),
+				icon: IconFlame,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/map', { projectId })
+			},
+			{
+				id: 'heat-manage',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/manage',
+				permissionKey: '/heat/manage',
+				label: () => m.nav_heat_manage(),
+				icon: IconTable,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/manage', { projectId })
+			}
+		]
+	},
+	{
+		id: 'heat-procedure',
+		utility: 'heat',
+		label: () => m.nav_category_procedure(),
+		links: [
+			{
+				id: 'heat-planning',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/planning',
+				permissionKey: '/heat/planning',
+				label: () => m.nav_heat_planning(),
+				icon: IconPencil,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/planning', { projectId })
+			},
+			{
+				id: 'heat-outage',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/outage',
+				permissionKey: '/heat/outage',
+				label: () => m.nav_heat_outage(),
+				icon: IconAlertTriangle,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/outage', { projectId })
+			},
+			{
+				id: 'heat-load',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/load',
+				permissionKey: '/heat/load',
+				label: () => m.nav_heat_load(),
+				icon: IconBolt,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/load', { projectId })
 			}
 		]
 	},

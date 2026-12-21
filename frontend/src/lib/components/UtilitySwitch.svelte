@@ -5,7 +5,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { IconDroplet } from '@tabler/icons-svelte';
+	import { IconDroplet, IconFlame } from '@tabler/icons-svelte';
 
 	import { m } from '$lib/paraglide/messages';
 
@@ -51,7 +51,8 @@
 		const targets: Record<Utility, string> = {
 			fiber: resolve('/project/[projectId=integer]/map', { projectId }),
 			water: resolve('/project/[projectId=integer]/water/map', { projectId }),
-			sewer: resolve('/project/[projectId=integer]/sewer/map', { projectId })
+			sewer: resolve('/project/[projectId=integer]/sewer/map', { projectId }),
+			heat: resolve('/project/[projectId=integer]/heat/map', { projectId })
 		};
 		// The view is remembered on every move, also before the URL hash catches up.
 		const view = readStoredView(projectId);
@@ -71,7 +72,8 @@
 	}[] = [
 		{ id: 'fiber', label: () => m.utility_fiber(), icon: FiberIcon },
 		{ id: 'water', label: () => m.utility_water(), icon: IconDroplet },
-		{ id: 'sewer', label: () => m.utility_sewer(), icon: SewerIcon }
+		{ id: 'sewer', label: () => m.utility_sewer(), icon: SewerIcon },
+		{ id: 'heat', label: () => m.utility_heat(), icon: IconFlame }
 	];
 </script>
 

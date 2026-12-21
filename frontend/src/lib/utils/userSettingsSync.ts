@@ -38,6 +38,7 @@ export const SYNCED_SETTINGS_KEYS = [
 	'addressStyle',
 	'waterStyles',
 	'sewerStyles',
+	'heatStyles',
 	'multiLineSettings',
 	'trenchStyleMode',
 	'trenchSurfaceStyles',

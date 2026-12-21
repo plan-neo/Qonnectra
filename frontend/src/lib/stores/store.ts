@@ -1,3 +1,4 @@
+import type { HeatStyleConfig } from '$lib/map/heatStyles';
 import type { MultiLineSettings } from '$lib/map/multiLineSettings';
 import type { SewerStyleConfig } from '$lib/map/sewerStyles';
 import type { WaterStyleConfig } from '$lib/map/waterStyles';
@@ -11,6 +12,7 @@ import {
 	DEFAULT_SELECTED_COLOR,
 	DEFAULT_TRENCH_COLOR
 } from '$lib/map/defaultColors';
+import { DEFAULT_HEAT_STYLES } from '$lib/map/heatStyles';
 import { DEFAULT_MULTI_LINE_SETTINGS } from '$lib/map/multiLineSettings';
 import { DEFAULT_SEWER_STYLES } from '$lib/map/sewerStyles';
 import { DEFAULT_WATER_STYLES } from '$lib/map/waterStyles';
@@ -24,8 +26,8 @@ const defaultFlagValue = ['1'];
 /** Whether the sidebar is expanded */
 export const sidebarExpanded = persisted('isSidebarExpanded', true);
 
-/** The utility (Sparte) the app shows: fibre, water or sewer network. */
-export const activeUtility: Writable<'fiber' | 'water' | 'sewer'> = persisted(
+/** The utility (Sparte) the app shows: fibre, water, sewer or district heating network. */
+export const activeUtility: Writable<'fiber' | 'water' | 'sewer' | 'heat'> = persisted(
 	'activeUtility',
 	'fiber'
 );
@@ -139,6 +141,9 @@ export const multiLineSettings: Writable<MultiLineSettings> = persisted(
 	'multiLineSettings',
 	DEFAULT_MULTI_LINE_SETTINGS
 );
+
+/** Layout of the district heating layers (Einstellungen → Wärmenetz). */
+export const heatStyles: Writable<HeatStyleConfig> = persisted('heatStyles', DEFAULT_HEAT_STYLES);
 
 /** Address style - stores color and size for address points. */
 export const addressStyle: Writable<{ color: string; size: number }> = persisted('addressStyle', {
