@@ -16,6 +16,7 @@
 	import LightSwitch from './LightSwitch.svelte';
 	import LocaleSwitcher from './LocaleSwitcher.svelte';
 	import ProjectCombobox from './ProjectCombobox.svelte';
+	import UtilitySwitch from './UtilitySwitch.svelte';
 
 	let { data } = $props();
 
@@ -53,6 +54,7 @@
 					<div class="flex-1 min-w-0">
 						<ProjectCombobox projects={data.projects} projectsError={data.projectsError} />
 					</div>
+					<UtilitySwitch />
 					{#if isMapRoute}
 						<button
 							type="button"

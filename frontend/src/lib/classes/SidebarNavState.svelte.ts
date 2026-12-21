@@ -9,10 +9,12 @@ import {
 	toggleGroupCollapsed,
 	toggleRouteHidden
 } from '$lib/stores/sidebarPreferences';
+import { activeUtility } from '$lib/stores/store';
 import { canAccessRoute } from '$lib/utils/permissions';
 import { footerLinks, navGroups } from '$lib/config/navLinks';
 
 const preferences = fromStore(sidebarPreferences);
+const utility = fromStore(activeUtility);
 
 /**
  * Navigation state shared by the desktop sidebar and the mobile "More" sheet:
@@ -29,6 +31,7 @@ export class SidebarNavState {
 	 */
 	permittedGroups: NavGroup[] = $derived(
 		navGroups
+			.filter((group) => group.utility === 'both' || group.utility === utility.current)
 			.map((group) => ({
 				...group,
 				links: group.links.filter((link) =>

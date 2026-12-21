@@ -1,3 +1,4 @@
+import type { Utility } from './utility';
 import type { RouteId } from '$app/types';
 import type { ComponentType } from 'svelte';
 import { fromStore } from 'svelte/store';
@@ -10,9 +11,12 @@ import {
 	IconBuildings,
 	IconChartArcs,
 	IconClipboardText,
+	IconDroplet,
+	IconDropletExclamation,
 	IconFileText,
 	IconMapPin,
 	IconMapSearch,
+	IconPencil,
 	IconSettings,
 	IconSTurnRight,
 	IconTable,
@@ -69,6 +73,8 @@ export interface NavGroup {
 	label: () => string;
 	/** When true, this group is pinned to the mobile bottom bar instead of the "More" menu. */
 	pinnedToBar?: boolean;
+	/** The utility (Sparte) the group belongs to; `both` shows it for every utility. */
+	utility: Utility | 'both';
 	links: NavLink[];
 }
 
@@ -81,6 +87,7 @@ export interface NavGroup {
 export const navGroups: NavGroup[] = [
 	{
 		id: 'main',
+		utility: 'fiber',
 		label: () => m.nav_category_main(),
 		pinnedToBar: true,
 		links: [
@@ -110,6 +117,7 @@ export const navGroups: NavGroup[] = [
 	},
 	{
 		id: 'procedure',
+		utility: 'fiber',
 		label: () => m.nav_category_procedure(),
 		links: [
 			{
@@ -152,6 +160,7 @@ export const navGroups: NavGroup[] = [
 	},
 	{
 		id: 'infrastructure',
+		utility: 'fiber',
 		label: () => m.nav_category_conduit(),
 		links: [
 			{
@@ -203,6 +212,7 @@ export const navGroups: NavGroup[] = [
 	},
 	{
 		id: 'cable',
+		utility: 'fiber',
 		label: () => m.nav_category_cable(),
 		links: [
 			{
@@ -226,7 +236,59 @@ export const navGroups: NavGroup[] = [
 		]
 	},
 	{
+		id: 'water',
+		utility: 'water',
+		label: () => m.nav_category_water(),
+		pinnedToBar: true,
+		links: [
+			{
+				id: 'water-map',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/water/map',
+				permissionKey: '/water/map',
+				label: () => m.nav_water_map(),
+				icon: IconDroplet,
+				href: (projectId) => resolve('/project/[projectId=integer]/water/map', { projectId })
+			},
+			{
+				id: 'water-manage',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/water/manage',
+				permissionKey: '/water/manage',
+				label: () => m.nav_water_manage(),
+				icon: IconTable,
+				href: (projectId) => resolve('/project/[projectId=integer]/water/manage', { projectId })
+			}
+		]
+	},
+	{
+		id: 'water-procedure',
+		utility: 'water',
+		label: () => m.nav_category_procedure(),
+		links: [
+			{
+				id: 'water-planning',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/water/planning',
+				permissionKey: '/water/planning',
+				label: () => m.nav_water_planning(),
+				icon: IconPencil,
+				href: (projectId) => resolve('/project/[projectId=integer]/water/planning', { projectId })
+			},
+			{
+				id: 'water-outage',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/water/outage',
+				permissionKey: '/water/outage',
+				label: () => m.nav_water_outage(),
+				icon: IconDropletExclamation,
+				href: (projectId) => resolve('/project/[projectId=integer]/water/outage', { projectId })
+			}
+		]
+	},
+	{
 		id: 'address',
+		utility: 'both',
 		label: () => m.form_building({ count: 2 }),
 		links: [
 			{

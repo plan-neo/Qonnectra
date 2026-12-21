@@ -36,6 +36,7 @@ export const SYNCED_SETTINGS_KEYS = [
 	'networkSchemaDisplayOptionsExpanded',
 	'nodeTypeStyles',
 	'addressStyle',
+	'waterStyles',
 	'multiLineSettings',
 	'trenchStyleMode',
 	'trenchSurfaceStyles',
