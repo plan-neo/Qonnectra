@@ -44,6 +44,7 @@ export function utilityForRoute(routeId: string | null | undefined): Utility | n
 		return 'heat';
 	}
 	if (SHARED_ROUTE_IDS.includes(routeId)) return null;
+	if (routeId.startsWith(`${PROJECT_ROUTE_PREFIX}/coordination/`)) return null;
 	if (routeId.startsWith(`${PROJECT_ROUTE_PREFIX}/`)) return 'fiber';
 	return null;
 }

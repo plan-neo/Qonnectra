@@ -6,8 +6,10 @@ import { resolve } from '$app/paths';
 import {
 	IconAbacus,
 	IconAiGateway,
+	IconAlertOctagon,
 	IconAlertTriangle,
 	IconArrowRightToArc,
+	IconArrowsJoin2,
 	IconBolt,
 	IconBuildings,
 	IconChartArcs,
@@ -407,6 +409,26 @@ export const navGroups: NavGroup[] = [
 		utility: 'both',
 		label: () => m.nav_category_coordination(),
 		links: [
+			{
+				id: 'co-location',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/coordination/co-location',
+				permissionKey: '/coordination/co-location',
+				label: () => m.nav_co_location(),
+				icon: IconArrowsJoin2,
+				href: (projectId) =>
+					resolve('/project/[projectId=integer]/coordination/co-location', { projectId })
+			},
+			{
+				id: 'collisions',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/coordination/collisions',
+				permissionKey: '/coordination/collisions',
+				label: () => m.nav_collisions(),
+				icon: IconAlertOctagon,
+				href: (projectId) =>
+					resolve('/project/[projectId=integer]/coordination/collisions', { projectId })
+			},
 			{
 				id: 'netinfo',
 				scope: 'project',
