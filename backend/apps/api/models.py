@@ -8,6 +8,7 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.gis.db import models as gis_models
 from django.contrib.gis.db.models.functions import Transform
+from django.core.validators import RegexValidator
 from django.db import models
 from django.db.models import Q
 from django.db.models.signals import post_delete, post_save, pre_save
@@ -1515,6 +1516,30 @@ class Conduit(models.Model):
         db_index=False,
         verbose_name=_("Conduit Type"),
     )
+    color = models.CharField(
+        _("Map Color"),
+        max_length=7,
+        null=True,
+        blank=True,
+        validators=[
+            RegexValidator(r"^#[0-9a-fA-F]{6}$", _("Use a hex colour like #1f78b4."))
+        ],
+        help_text=_("Colour of the conduit in the multi-line map display"),
+    )
+    sheath_color = models.ForeignKey(
+        AttributesMicroductColor,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        db_column="sheath_color",
+        db_index=False,
+        verbose_name=_("Sheath Color"),
+        related_name="sheathed_conduits",
+        help_text=_(
+            "Colour of the conduit sheath (Mantelfarbe); the multi-line map "
+            "draws the conduit in this colour"
+        ),
+    )
     outer_conduit = models.TextField(
         null=True,
         blank=True,
@@ -1613,6 +1638,7 @@ class Conduit(models.Model):
             models.Index(fields=["manufacturer"], name="idx_conduit_manufacturer"),
             models.Index(fields=["project"], name="idx_conduit_project"),
             models.Index(fields=["flag"], name="idx_conduit_flag"),
+            models.Index(fields=["sheath_color"], name="idx_conduit_sheath_color"),
         ]
         constraints = [
             models.UniqueConstraint(

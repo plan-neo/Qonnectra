@@ -15,6 +15,14 @@ export interface CompanyRef {
 	id: number;
 	company: string;
 }
+/** A sheath colour (Mantelfarbe) as nested in a conduit. */
+export interface SheathColorRef {
+	id: number;
+	name_de: string;
+	name_en?: string;
+	hex_code: string;
+	hex_code_secondary?: string | null;
+}
 export interface FlagRef {
 	id: number;
 	flag: string;
@@ -33,6 +41,7 @@ export interface ConduitRecord {
 	constructor?: CompanyRef | null;
 	manufacturer?: CompanyRef | null;
 	flag?: FlagRef | null;
+	sheath_color?: SheathColorRef | null;
 	funding_status?: boolean | null;
 	project?: { id?: number; project?: string } | null;
 }
@@ -46,6 +55,7 @@ export interface ConduitListRow {
 	value: string;
 	name: string;
 	conduit_type: string;
+	sheath_color: string;
 	outer_conduit: string;
 	status: string;
 	network_level: string;
@@ -75,6 +85,8 @@ export interface ConduitFields {
 	constructor_id?: number;
 	manufacturer_id?: number;
 	flag_id?: number;
+	/** Sheath colour id; `null` clears it, left out it is not touched. */
+	sheath_color_id?: number | null;
 	/** `null` means unknown; left out, the field is not touched. */
 	funding_status?: boolean | null;
 }
@@ -104,6 +116,7 @@ export function mapConduitListRow(item: Record<string, unknown>): ConduitListRow
 		value: String(item.uuid ?? ''),
 		name: text('name'),
 		conduit_type: text('conduit_type'),
+		sheath_color: text('sheath_color'),
 		outer_conduit: text('outer_conduit'),
 		status: text('status'),
 		network_level: text('network_level'),
@@ -153,6 +166,7 @@ export function buildConduitCreateBody(
 	Object.assign(body, referenceIds(fields));
 	if (fields.date) body.date = fields.date;
 	if (fields.funding_status != null) body.funding_status = fields.funding_status;
+	if (fields.sheath_color_id) body.sheath_color_id = fields.sheath_color_id;
 	return body;
 }
 
@@ -170,6 +184,7 @@ export function buildConduitPatch(fields: ConduitFields): Record<string, unknown
 	Object.assign(body, referenceIds(fields));
 	if (fields.date) body.date = fields.date;
 	if (fields.funding_status !== undefined) body.funding_status = fields.funding_status;
+	if (fields.sheath_color_id !== undefined) body.sheath_color_id = fields.sheath_color_id;
 	return body;
 }
 

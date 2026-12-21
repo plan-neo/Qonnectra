@@ -1681,6 +1681,7 @@ class ConduitViewSet(viewsets.ModelViewSet):
             "manufacturer",
             "flag",
             "project",
+            "sheath_color",
         ).order_by("name")
 
         project_id = request.query_params.get("project")

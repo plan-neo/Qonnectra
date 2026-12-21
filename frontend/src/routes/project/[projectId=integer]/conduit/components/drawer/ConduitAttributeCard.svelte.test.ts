@@ -39,7 +39,10 @@ vi.mock('$lib/remote/conduit/attribute-options.remote', () => ({
 	getStatusOptions: vi.fn().mockResolvedValue([{ value: 2, label: 'geplant' }]),
 	getNetworkLevelOptions: vi.fn().mockResolvedValue([{ value: 3, label: 'NE3' }]),
 	getCompanyOptions: vi.fn().mockResolvedValue([{ value: 5, label: 'Firma' }]),
-	getFlagOptions: vi.fn().mockResolvedValue([{ value: 7, label: 'Bau' }])
+	getFlagOptions: vi.fn().mockResolvedValue([{ value: 7, label: 'Bau' }]),
+	getSheathColorOptions: vi
+		.fn()
+		.mockResolvedValue([{ id: 1, name: 'rot', hex: '#dc2626', hex2: null }])
 }));
 
 vi.mock('$lib/components/GenericCombobox.svelte', async () => {
@@ -139,6 +142,7 @@ describe('ConduitAttributeCard', () => {
 			constructor_id: undefined,
 			manufacturer_id: 6,
 			flag_id: 7,
+			sheath_color_id: null,
 			funding_status: null
 		});
 		expect(onrename).toHaveBeenCalledWith('Rohr-Neu');

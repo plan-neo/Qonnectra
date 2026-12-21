@@ -7,6 +7,7 @@
 
 	import GenericCombobox from '$lib/components/GenericCombobox.svelte';
 	import NullableBooleanSelect from '$lib/components/NullableBooleanSelect.svelte';
+	import SheathColorSelect from '$lib/components/SheathColorSelect.svelte';
 	import { globalToaster } from '$lib/stores/toaster';
 	import {
 		emptyConduitFormDefaults,
@@ -18,6 +19,7 @@
 		getConduitTypeOptions,
 		getFlagOptions,
 		getNetworkLevelOptions,
+		getSheathColorOptions,
 		getStatusOptions
 	} from '$lib/remote/conduit/attribute-options.remote';
 	import { createConduit, getConduitList } from '$lib/remote/conduit/conduits.remote';
@@ -33,13 +35,18 @@
 		isHidden?: boolean;
 	} = $props();
 
-	const [conduitTypes, statuses, networkLevels, companies, flags] = await Promise.all([
-		getConduitTypeOptions(),
-		getStatusOptions(),
-		getNetworkLevelOptions(),
-		getCompanyOptions(),
-		getFlagOptions()
-	]);
+	const [conduitTypes, statuses, networkLevels, companies, flags, sheathColors] = await Promise.all(
+		[
+			getConduitTypeOptions(),
+			getStatusOptions(),
+			getNetworkLevelOptions(),
+			getCompanyOptions(),
+			getFlagOptions(),
+			getSheathColorOptions()
+		]
+	);
+
+	let sheathColor = $state<number | null>(null);
 
 	// Opening restores the last saved values; closing clears them.
 	let values = $state<ConduitFormDefaults>(
@@ -76,6 +83,7 @@
 				constructor_id: idOf(values.constructor),
 				manufacturer_id: idOf(values.manufacturer),
 				flag_id: idOf(values.flag),
+				sheath_color_id: sheathColor ?? undefined,
 				funding_status: values.fundingStatus
 			}).updates(getConduitList);
 
@@ -97,6 +105,7 @@
 
 	function clearParameters() {
 		values = emptyConduitFormDefaults();
+		sheathColor = null;
 	}
 
 	function handleOpenChange(open: boolean) {
@@ -156,6 +165,10 @@
 							renderInPlace={true}
 							required={true}
 						/>
+					</label>
+					<label class="label">
+						<span class="label-text">{m.form_sheath_color()}</span>
+						<SheathColorSelect options={sheathColors} bind:value={sheathColor} />
 					</label>
 					<label class="label">
 						<span class="label-text">{m.form_outer_conduit()}</span>

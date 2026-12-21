@@ -41,6 +41,7 @@ const ConduitFieldsSchema = {
 	constructor_id: v.optional(v.number()),
 	manufacturer_id: v.optional(v.number()),
 	flag_id: v.optional(v.number()),
+	sheath_color_id: v.optional(v.nullable(v.number())),
 	funding_status: v.optional(v.nullable(v.boolean()))
 };
 

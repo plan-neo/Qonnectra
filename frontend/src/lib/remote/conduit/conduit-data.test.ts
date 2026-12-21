@@ -29,6 +29,7 @@ describe('mapConduitListRow', () => {
 			value: 'c-1',
 			name: 'DA 50',
 			conduit_type: 'Rohr',
+			sheath_color: '',
 			outer_conduit: '',
 			status: '',
 			network_level: '',

@@ -35,6 +35,7 @@ function makePipe(overrides: Record<string, string> = {}): ConduitListRow {
 		value: 'uuid-1',
 		name: 'Rohr-A',
 		conduit_type: 'Typ-1',
+		sheath_color: 'rot',
 		outer_conduit: 'AR-12',
 		status: 'geplant',
 		network_level: 'NE3',

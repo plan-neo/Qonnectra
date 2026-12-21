@@ -528,10 +528,18 @@ class ConduitSerializer(serializers.ModelSerializer):
     manufacturer = AttributesCompanySerializer(read_only=True)
     project = ProjectsSerializer(read_only=True)
     flag = FlagsSerializer(read_only=True)
+    sheath_color = AttributesMicroductColorSerializer(read_only=True)
 
     name = serializers.CharField(
         required=True,
         label=_("Conduit Name"),
+    )
+    sheath_color_id = serializers.PrimaryKeyRelatedField(
+        write_only=True,
+        queryset=AttributesMicroductColor.objects.all(),
+        source="sheath_color",
+        required=False,
+        allow_null=True,
     )
     conduit_type_id = serializers.PrimaryKeyRelatedField(
         write_only=True,
@@ -610,6 +618,7 @@ class ConduitSerializer(serializers.ModelSerializer):
         fields["project_id"].label = _("Project")
         fields["flag_id"].label = _("Flag")
         fields["outer_conduit"].label = _("Outer Conduit")
+        fields["sheath_color_id"].label = _("Sheath Color")
 
         return fields
 
@@ -657,6 +666,16 @@ class ConduitListSerializer(serializers.ModelSerializer):
         read_only=True,
         default="",
     )
+    sheath_color = serializers.CharField(
+        source="sheath_color.name_de",
+        read_only=True,
+        default="",
+    )
+    sheath_color_hex = serializers.CharField(
+        source="sheath_color.hex_code",
+        read_only=True,
+        default="",
+    )
 
     class Meta:
         model = Conduit
@@ -664,6 +683,8 @@ class ConduitListSerializer(serializers.ModelSerializer):
             "uuid",
             "name",
             "conduit_type",
+            "sheath_color",
+            "sheath_color_hex",
             "outer_conduit",
             "status",
             "network_level",

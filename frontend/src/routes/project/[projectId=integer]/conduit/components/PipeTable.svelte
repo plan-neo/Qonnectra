@@ -32,6 +32,7 @@
 	}[] = [
 		{ key: 'name', label: m.common_name(), sortable: true, filterable: true },
 		{ key: 'conduit_type', label: m.form_conduit_type(), sortable: true, filterable: true },
+		{ key: 'sheath_color', label: m.form_sheath_color(), sortable: true, filterable: true },
 		{ key: 'outer_conduit', label: m.form_outer_conduit(), sortable: true, filterable: true },
 		{ key: 'status', label: m.form_status(), sortable: true, filterable: true },
 		{ key: 'network_level', label: m.form_network_level(), sortable: true, filterable: true },
@@ -49,6 +50,7 @@
 	let filters = $state<Record<string, string>>({
 		name: '',
 		conduit_type: '',
+		sheath_color: '',
 		outer_conduit: '',
 		status: '',
 		network_level: '',

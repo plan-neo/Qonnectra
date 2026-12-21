@@ -5,6 +5,15 @@ export interface TrenchConduit {
 		uuid?: string;
 		name?: string;
 		conduit_type?: { conduit_type?: string } | null;
+		status?: { status?: string } | null;
+		network_level?: { network_level?: string } | null;
+		outer_conduit?: string | null;
+		sheath_color?: {
+			name_de?: string;
+			name_en?: string;
+			hex_code?: string;
+			hex_code_secondary?: string | null;
+		} | null;
 	} | null;
 }
 

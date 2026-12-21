@@ -25,7 +25,10 @@ vi.mock('$lib/remote/conduit/attribute-options.remote', () => ({
 	getStatusOptions: vi.fn().mockResolvedValue([{ value: 2, label: 'geplant' }]),
 	getNetworkLevelOptions: vi.fn().mockResolvedValue([{ value: 3, label: 'NE3' }]),
 	getCompanyOptions: vi.fn().mockResolvedValue([{ value: 4, label: 'Firma' }]),
-	getFlagOptions: vi.fn().mockResolvedValue([{ value: 5, label: 'Bau' }])
+	getFlagOptions: vi.fn().mockResolvedValue([{ value: 5, label: 'Bau' }]),
+	getSheathColorOptions: vi
+		.fn()
+		.mockResolvedValue([{ id: 1, name: 'rot', hex: '#dc2626', hex2: null }])
 }));
 
 vi.mock('$lib/components/GenericCombobox.svelte', async () => {
@@ -136,6 +139,7 @@ describe('PipeModal', () => {
 			constructor_id: undefined,
 			manufacturer_id: undefined,
 			flag_id: undefined,
+			sheath_color_id: undefined,
 			funding_status: null
 		});
 		const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');

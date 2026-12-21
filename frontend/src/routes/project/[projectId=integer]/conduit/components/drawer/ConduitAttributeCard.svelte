@@ -4,6 +4,7 @@
 	import GenericCombobox from '$lib/components/GenericCombobox.svelte';
 	import MessageBox from '$lib/components/MessageBox.svelte';
 	import NullableBooleanSelect from '$lib/components/NullableBooleanSelect.svelte';
+	import SheathColorSelect from '$lib/components/SheathColorSelect.svelte';
 	import { globalToaster } from '$lib/stores/toaster';
 	import { closeFeature } from '$lib/utils/urlState';
 	import {
@@ -11,6 +12,7 @@
 		getConduitTypeOptions,
 		getFlagOptions,
 		getNetworkLevelOptions,
+		getSheathColorOptions,
 		getStatusOptions
 	} from '$lib/remote/conduit/attribute-options.remote';
 	import {
@@ -33,14 +35,16 @@
 	// The form edits a snapshot of the conduit; the drawer tabs re-key this
 	// component per uuid, so the loads below run once per conduit.
 	// svelte-ignore state_referenced_locally
-	const [conduit, conduitTypes, statuses, networkLevels, companies, flags] = await Promise.all([
-		getConduit(uuid),
-		getConduitTypeOptions(),
-		getStatusOptions(),
-		getNetworkLevelOptions(),
-		getCompanyOptions(),
-		getFlagOptions()
-	]);
+	const [conduit, conduitTypes, statuses, networkLevels, companies, flags, sheathColors] =
+		await Promise.all([
+			getConduit(uuid),
+			getConduitTypeOptions(),
+			getStatusOptions(),
+			getNetworkLevelOptions(),
+			getCompanyOptions(),
+			getFlagOptions(),
+			getSheathColorOptions()
+		]);
 
 	/**
 	 * The combobox selection for a reference: its id as a one-element array.
@@ -71,6 +75,7 @@
 	let conduitDate = $state(conduit.date ?? '');
 	let conduitFlag = $state(selectionOf(conduit.flag));
 	let conduitFundingStatus = $state(conduit.funding_status ?? null);
+	let conduitSheathColor = $state<number | null>(conduit.sheath_color?.id ?? null);
 
 	/**
 	 * Saves the form; the command pushes the result into `getConduit` and
@@ -93,6 +98,7 @@
 				constructor_id: idOf(conduitConstructor),
 				manufacturer_id: idOf(conduitManufacturer),
 				flag_id: idOf(conduitFlag),
+				sheath_color_id: conduitSheathColor,
 				funding_status: conduitFundingStatus
 			}).updates(getConduitList);
 
@@ -149,6 +155,10 @@
 	<label class="label">
 		<span class="text-sm">{m.form_conduit_type()}</span>
 		<GenericCombobox data={conduitTypes} bind:value={conduitType} renderInPlace={true} />
+	</label>
+	<label class="label">
+		<span class="text-sm">{m.form_sheath_color()}</span>
+		<SheathColorSelect options={sheathColors} bind:value={conduitSheathColor} />
 	</label>
 	<label class="label">
 		<span class="text-sm">{m.form_outer_conduit()}</span>
