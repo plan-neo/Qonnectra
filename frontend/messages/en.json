@@ -1418,6 +1418,7 @@
 	"coord_deleted": "Deleted",
 	"coord_confirm_delete": "Really delete?",
 	"coord_failed": "The request failed.",
+	"nav_analysis": "Analyses",
 	"water_legend_asbestos": "Asbestos cement (AZ) – warning",
 	"coord_asbestos_in_area": "Asbestos cement pipes in the area: {length} – observe TRGS 519",
 	"settings_general": "General",

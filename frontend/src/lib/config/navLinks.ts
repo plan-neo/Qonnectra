@@ -15,6 +15,7 @@ import {
 	IconBolt,
 	IconBuildings,
 	IconChartArcs,
+	IconChartDots3,
 	IconClipboardText,
 	IconDroplet,
 	IconDropletExclamation,
@@ -276,6 +277,15 @@ export const navGroups: NavGroup[] = [
 		label: () => m.nav_category_procedure(),
 		links: [
 			{
+				id: 'water-analysis',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/water/analysis',
+				permissionKey: '/water/analysis',
+				label: () => m.nav_analysis(),
+				icon: IconChartDots3,
+				href: (projectId) => resolve('/project/[projectId=integer]/water/analysis', { projectId })
+			},
+			{
 				id: 'water-planning',
 				scope: 'project',
 				routeId: '/project/[projectId=integer]/water/planning',
@@ -327,6 +337,15 @@ export const navGroups: NavGroup[] = [
 		label: () => m.nav_category_procedure(),
 		links: [
 			{
+				id: 'sewer-analysis',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/sewer/analysis',
+				permissionKey: '/sewer/analysis',
+				label: () => m.nav_analysis(),
+				icon: IconChartDots3,
+				href: (projectId) => resolve('/project/[projectId=integer]/sewer/analysis', { projectId })
+			},
+			{
 				id: 'sewer-planning',
 				scope: 'project',
 				routeId: '/project/[projectId=integer]/sewer/planning',
@@ -377,6 +396,15 @@ export const navGroups: NavGroup[] = [
 		utility: 'heat',
 		label: () => m.nav_category_procedure(),
 		links: [
+			{
+				id: 'heat-analysis',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/heat/analysis',
+				permissionKey: '/heat/analysis',
+				label: () => m.nav_analysis(),
+				icon: IconChartDots3,
+				href: (projectId) => resolve('/project/[projectId=integer]/heat/analysis', { projectId })
+			},
 			{
 				id: 'heat-planning',
 				scope: 'project',

@@ -1418,6 +1418,7 @@
 	"coord_deleted": "Gelöscht",
 	"coord_confirm_delete": "Wirklich löschen?",
 	"coord_failed": "Die Anfrage ist fehlgeschlagen.",
+	"nav_analysis": "Analysen",
 	"water_legend_asbestos": "Asbestzement (AZ) – Warnhinweis",
 	"coord_asbestos_in_area": "Asbestzement-Leitungen in der Fläche: {length} – TRGS 519 beachten",
 	"settings_general": "Allgemein",

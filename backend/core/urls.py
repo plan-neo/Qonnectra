@@ -30,6 +30,7 @@ urlpatterns = [
     path("api/v1/heat/", include("apps.heat.urls")),
     path("api/v1/netinfo/", include("apps.netinfo.urls")),
     path("api/v1/coordination/", include("apps.coordination.urls")),
+    path("api/v1/analysis/", include("apps.analysis.urls")),
     path("api/v1/", include(("apps.api.urls", "api"), namespace="v1")),
     path("api/v1/auth/", include("dj_rest_auth.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

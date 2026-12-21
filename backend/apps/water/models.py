@@ -173,6 +173,12 @@ class WaterFitting(WaterFeature):
         default=True,
         help_text=_("Closed valves separate the network in the shut-off simulation"),
     )
+    last_operated = models.DateField(
+        _("Last operated"),
+        null=True,
+        blank=True,
+        help_text=_("Date of the last operation/inspection (Armaturenwartung)"),
+    )
     geom = gis_models.PointField(_("Geometry"), srid=SRID)
     geom_3857 = models.GeneratedField(
         expression=Transform("geom", 3857),

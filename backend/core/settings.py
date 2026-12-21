@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "apps.heat",
     "apps.netinfo",
     "apps.coordination",
+    "apps.analysis",
     "rest_framework",
     "rest_framework.authtoken",
     "dj_rest_auth",
