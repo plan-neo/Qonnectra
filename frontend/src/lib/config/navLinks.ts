@@ -14,9 +14,11 @@ import {
 	IconDroplet,
 	IconDropletExclamation,
 	IconFileText,
+	IconMap2,
 	IconMapPin,
 	IconMapSearch,
 	IconPencil,
+	IconRoute,
 	IconSettings,
 	IconSTurnRight,
 	IconTable,
@@ -283,6 +285,57 @@ export const navGroups: NavGroup[] = [
 				label: () => m.nav_water_outage(),
 				icon: IconDropletExclamation,
 				href: (projectId) => resolve('/project/[projectId=integer]/water/outage', { projectId })
+			}
+		]
+	},
+	{
+		id: 'sewer',
+		utility: 'sewer',
+		label: () => m.nav_category_sewer(),
+		pinnedToBar: true,
+		links: [
+			{
+				id: 'sewer-map',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/sewer/map',
+				permissionKey: '/sewer/map',
+				label: () => m.nav_sewer_map(),
+				icon: IconMap2,
+				href: (projectId) => resolve('/project/[projectId=integer]/sewer/map', { projectId })
+			},
+			{
+				id: 'sewer-manage',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/sewer/manage',
+				permissionKey: '/sewer/manage',
+				label: () => m.nav_sewer_manage(),
+				icon: IconTable,
+				href: (projectId) => resolve('/project/[projectId=integer]/sewer/manage', { projectId })
+			}
+		]
+	},
+	{
+		id: 'sewer-procedure',
+		utility: 'sewer',
+		label: () => m.nav_category_procedure(),
+		links: [
+			{
+				id: 'sewer-planning',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/sewer/planning',
+				permissionKey: '/sewer/planning',
+				label: () => m.nav_sewer_planning(),
+				icon: IconPencil,
+				href: (projectId) => resolve('/project/[projectId=integer]/sewer/planning', { projectId })
+			},
+			{
+				id: 'sewer-flow',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/sewer/flow',
+				permissionKey: '/sewer/flow',
+				label: () => m.nav_sewer_flow(),
+				icon: IconRoute,
+				href: (projectId) => resolve('/project/[projectId=integer]/sewer/flow', { projectId })
 			}
 		]
 	},

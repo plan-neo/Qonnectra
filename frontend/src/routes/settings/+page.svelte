@@ -20,6 +20,7 @@
 	import MultiLineStyleSection from './components/MultiLineStyleSection.svelte';
 	import NodeTypeStyles from './components/NodeTypeStyles.svelte';
 	import SettingsSync from './components/SettingsSync.svelte';
+	import SewerStyleSection from './components/SewerStyleSection.svelte';
 	import WaterStyleSection from './components/WaterStyleSection.svelte';
 
 	const ROUTING_TOLERANCE_MARKERS = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -203,6 +204,7 @@
 
 			<MultiLineStyleSection />
 			<WaterStyleSection />
+			<SewerStyleSection />
 
 			<div>
 				<h2 class="text-base/7 font-semibold text-primary-900-100">

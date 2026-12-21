@@ -16,6 +16,7 @@
 	import { utilityForRoute } from '$lib/config/utility';
 
 	import FiberIcon from './FiberIcon.svelte';
+	import SewerIcon from './SewerIcon.svelte';
 
 	/** The project links point at; null on a global page without a project. */
 	const projectId = $derived(page.params.projectId ?? null);
@@ -49,7 +50,8 @@
 		pending = utility;
 		const targets: Record<Utility, string> = {
 			fiber: resolve('/project/[projectId=integer]/map', { projectId }),
-			water: resolve('/project/[projectId=integer]/water/map', { projectId })
+			water: resolve('/project/[projectId=integer]/water/map', { projectId }),
+			sewer: resolve('/project/[projectId=integer]/sewer/map', { projectId })
 		};
 		// The view is remembered on every move, also before the URL hash catches up.
 		const view = readStoredView(projectId);
@@ -68,7 +70,8 @@
 		icon: typeof IconDroplet | typeof FiberIcon;
 	}[] = [
 		{ id: 'fiber', label: () => m.utility_fiber(), icon: FiberIcon },
-		{ id: 'water', label: () => m.utility_water(), icon: IconDroplet }
+		{ id: 'water', label: () => m.utility_water(), icon: IconDroplet },
+		{ id: 'sewer', label: () => m.utility_sewer(), icon: SewerIcon }
 	];
 </script>
 

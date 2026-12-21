@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "apps.api",
     "apps.water",
+    "apps.sewer",
     "rest_framework",
     "rest_framework.authtoken",
     "dj_rest_auth",

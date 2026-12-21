@@ -1,4 +1,5 @@
 import type { MultiLineSettings } from '$lib/map/multiLineSettings';
+import type { SewerStyleConfig } from '$lib/map/sewerStyles';
 import type { WaterStyleConfig } from '$lib/map/waterStyles';
 import type { WMSSource } from '$lib/utils/wmsApi';
 import type { Writable } from 'svelte/store';
@@ -11,6 +12,7 @@ import {
 	DEFAULT_TRENCH_COLOR
 } from '$lib/map/defaultColors';
 import { DEFAULT_MULTI_LINE_SETTINGS } from '$lib/map/multiLineSettings';
+import { DEFAULT_SEWER_STYLES } from '$lib/map/sewerStyles';
 import { DEFAULT_WATER_STYLES } from '$lib/map/waterStyles';
 
 import { persisted } from './persisted';
@@ -22,8 +24,11 @@ const defaultFlagValue = ['1'];
 /** Whether the sidebar is expanded */
 export const sidebarExpanded = persisted('isSidebarExpanded', true);
 
-/** The utility (Sparte) the app shows: fibre or water network. */
-export const activeUtility: Writable<'fiber' | 'water'> = persisted('activeUtility', 'fiber');
+/** The utility (Sparte) the app shows: fibre, water or sewer network. */
+export const activeUtility: Writable<'fiber' | 'water' | 'sewer'> = persisted(
+	'activeUtility',
+	'fiber'
+);
 
 /** Default trench color hex code */
 export const trenchColor = persisted('trenchColor', DEFAULT_TRENCH_COLOR);
@@ -121,6 +126,12 @@ export const nodeTypeStyles: Writable<
 export const waterStyles: Writable<WaterStyleConfig> = persisted(
 	'waterStyles',
 	DEFAULT_WATER_STYLES
+);
+
+/** Layout of the sewer network layers (Einstellungen → Abwassernetz). */
+export const sewerStyles: Writable<SewerStyleConfig> = persisted(
+	'sewerStyles',
+	DEFAULT_SEWER_STYLES
 );
 
 /** Line width and spacing of the fibre multi-line display (Mehrstrich). */

@@ -8,6 +8,11 @@ describe('utilityForRoute', () => {
 		expect(utilityForRoute('/project/[projectId=integer]/water/manage')).toBe('water');
 	});
 
+	it('maps sewer pages to sewer', () => {
+		expect(utilityForRoute('/project/[projectId=integer]/sewer/map')).toBe('sewer');
+		expect(utilityForRoute('/project/[projectId=integer]/sewer/flow')).toBe('sewer');
+	});
+
 	it('maps other project pages to fibre', () => {
 		expect(utilityForRoute('/project/[projectId=integer]/map')).toBe('fiber');
 		expect(utilityForRoute('/project/[projectId=integer]/network-schema')).toBe('fiber');
