@@ -9,7 +9,6 @@ from collections import defaultdict
 from django.core.cache import cache
 from rest_framework.permissions import BasePermission
 
-
 LEVEL_ORDER = ["none", "view", "edit", "full"]
 
 WILDCARD = "*"
@@ -149,6 +148,31 @@ class RoleBasedPermission(BasePermission):
             cache.set(cache_key, levels, timeout=300)
 
         return levels.get(model_name, levels.get(WILDCARD, "none"))
+
+
+class MethodLevelPermission(RoleBasedPermission):
+    """:class:`RoleBasedPermission` for views whose HTTP method misstates the access.
+
+    A view lists the level each method needs in ``required_levels``, e.g.
+    ``{"POST": "view"}`` for a POST that only reads (large request bodies) or
+    ``{"GET": "full"}`` for a sensitive download. Methods not listed use the
+    normal mapping of the user's level.
+    """
+
+    def has_permission(self, request, view) -> bool:  # pyright: ignore[reportIncompatibleMethodOverride]
+        required = getattr(view, "required_levels", {}).get(request.method)
+        if required is None:
+            return super().has_permission(request, view)
+        user = request.user
+        if not user or not user.is_authenticated:
+            return False
+        if user.is_superuser:
+            return True
+        model_name = self._get_model_name(view)
+        if not model_name:
+            return False
+        level = self._get_access_level(user, model_name)
+        return LEVEL_ORDER.index(level) >= LEVEL_ORDER.index(required)
 
 
 def get_user_permissions(user):

@@ -338,5 +338,11 @@ LOGGING = {
             "level": "ERROR",
             "propagate": False,
         },
+        # Exports and other sensitive actions (who, what, when), always kept.
+        "apps.audit": {
+            "handlers": ["console", "database"],
+            "level": "INFO",
+            "propagate": False,
+        },
     },
 }
