@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 import os
 import platform
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -64,6 +65,20 @@ INSTALLED_APPS = [
     "django_json_widget",
     "simple_history",
 ]
+
+# Optional plugin apps, e.g. demo data (see docs/plugins.md):
+# QONNECTRA_PLUGIN_PATHS lists folders to import them from (separated by the
+# OS path separator), QONNECTRA_EXTRA_APPS the Django apps to install
+# (comma separated).
+for _plugin_path in os.environ.get("QONNECTRA_PLUGIN_PATHS", "").split(os.pathsep):
+    if _plugin_path.strip() and _plugin_path not in sys.path:
+        sys.path.append(_plugin_path.strip())
+EXTRA_APPS = [
+    app.strip()
+    for app in os.environ.get("QONNECTRA_EXTRA_APPS", "").split(",")
+    if app.strip()
+]
+INSTALLED_APPS += [app for app in EXTRA_APPS if app not in INSTALLED_APPS]
 
 MIDDLEWARE = [
     "apps.api.middleware.ServerTimingMiddleware",
