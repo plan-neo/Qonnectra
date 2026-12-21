@@ -17,6 +17,7 @@ import {
 	IconFileText,
 	IconFlame,
 	IconMap2,
+	IconMapDown,
 	IconMapPin,
 	IconMapSearch,
 	IconPencil,
@@ -398,6 +399,22 @@ export const navGroups: NavGroup[] = [
 				label: () => m.nav_heat_load(),
 				icon: IconBolt,
 				href: (projectId) => resolve('/project/[projectId=integer]/heat/load', { projectId })
+			}
+		]
+	},
+	{
+		id: 'coordination',
+		utility: 'both',
+		label: () => m.nav_category_coordination(),
+		links: [
+			{
+				id: 'netinfo',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/netinfo',
+				permissionKey: '/netinfo',
+				label: () => m.netinfo_title(),
+				icon: IconMapDown,
+				href: (projectId) => resolve('/project/[projectId=integer]/netinfo', { projectId })
 			}
 		]
 	},

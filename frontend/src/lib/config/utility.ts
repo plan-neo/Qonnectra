@@ -22,6 +22,7 @@ export const HEAT_ROUTE_PREFIX = `${PROJECT_ROUTE_PREFIX}/heat`;
 const SHARED_ROUTE_IDS: readonly string[] = [
 	`${PROJECT_ROUTE_PREFIX}/address`,
 	`${PROJECT_ROUTE_PREFIX}/address/[uuid]`,
+	`${PROJECT_ROUTE_PREFIX}/netinfo`,
 	PROJECT_ROUTE_PREFIX
 ];
 

@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "apps.water",
     "apps.sewer",
     "apps.heat",
+    "apps.netinfo",
     "rest_framework",
     "rest_framework.authtoken",
     "dj_rest_auth",
