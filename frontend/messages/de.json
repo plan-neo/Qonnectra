@@ -1325,5 +1325,7 @@
 	"utility_heat": "Wärme",
 	"heat_shutoff_valves": "Zu schließende Armaturen",
 	"heat_shutoff_close_list": "Zu schließende Absperrarmaturen",
-	"water_legend_asbestos": "Asbestzement (AZ) – Warnhinweis"
+	"water_legend_asbestos": "Asbestzement (AZ) – Warnhinweis",
+	"settings_general": "Allgemein",
+	"settings_trench": "Trassen"
 }

@@ -75,16 +75,21 @@ async function findCard(name: string): Promise<HTMLElement> {
 	return heading.closest('.card') as HTMLElement;
 }
 
-beforeEach(() => {
-	localStorage.clear();
+/** Shows a tab of the settings page (the URL carries it). */
+function openTab(tab: string | null) {
 	Object.assign(
 		appState.page,
 		pageStub({
 			routeId: '/settings',
-			url: 'http://localhost/settings',
+			url: tab ? `http://localhost/settings?tab=${tab}` : 'http://localhost/settings',
 			data: { user: { isAuthenticated: true, username: 'malte', email: 'malte@example.com' } }
 		})
 	);
+}
+
+beforeEach(() => {
+	localStorage.clear();
+	openTab(null);
 	nodeTypeStyles.set({});
 	trenchSurfaceStyles.set({});
 	trenchConstructionTypeStyles.set({});
@@ -97,17 +102,24 @@ beforeEach(() => {
 });
 
 describe('settings page', () => {
-	test('should render the account and the node and area types the backend knows', async () => {
+	test('should render the account on the general tab', () => {
 		render(SettingsPage);
 
 		expect(screen.getByText('User Settings')).toBeInTheDocument();
 		expect(screen.getByText('malte')).toBeInTheDocument();
 		expect(screen.getByText('malte@example.com')).toBeInTheDocument();
+	});
+
+	test('should render the node and area types the backend knows on the fibre tab', async () => {
+		openTab('fiber');
+		render(SettingsPage);
+
 		expect(await screen.findByRole('heading', { name: 'POP' })).toBeInTheDocument();
 		expect(await screen.findByRole('heading', { name: 'Ausbau' })).toBeInTheDocument();
 	});
 
 	test('should seed node type styles with per-type defaults', async () => {
+		openTab('fiber');
 		render(SettingsPage);
 		await findCard('POP');
 
@@ -117,6 +129,7 @@ describe('settings page', () => {
 	});
 
 	test('should seed area type styles with the area default', async () => {
+		openTab('fiber');
 		render(SettingsPage);
 		await findCard('Ausbau');
 
@@ -124,6 +137,7 @@ describe('settings page', () => {
 	});
 
 	test('should list and seed the surfaces only while trenches are styled by surface', async () => {
+		openTab('fiber');
 		trenchStyleMode.set('surface');
 		render(SettingsPage);
 		await findCard('Asphalt');
@@ -133,6 +147,7 @@ describe('settings page', () => {
 	});
 
 	test('should list and seed the construction types in construction type mode', async () => {
+		openTab('fiber');
 		trenchStyleMode.set('construction_type');
 		render(SettingsPage);
 		await findCard('offen');
@@ -145,6 +160,7 @@ describe('settings page', () => {
 	});
 
 	test('should keep existing custom styles untouched', async () => {
+		openTab('fiber');
 		nodeTypeStyles.set({
 			POP: { color: '#123456', size: 10, visible: false, shape: 'circle' }
 		});
@@ -161,6 +177,7 @@ describe('settings page', () => {
 	});
 
 	test('should change a node type’s shape and reset it to its default', async () => {
+		openTab('fiber');
 		const user = userEvent.setup();
 		nodeTypeStyles.set({
 			POP: { color: '#123456', size: 10, visible: false, shape: 'circle' }
@@ -176,6 +193,7 @@ describe('settings page', () => {
 	});
 
 	test('should report a failed attribute lookup instead of an empty list', async () => {
+		openTab('fiber');
 		vi.mocked(getLayerStyleAttributes).mockRejectedValue(httpError(502, 'Attributes unavailable'));
 
 		render(SettingsPage);
