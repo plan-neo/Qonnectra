@@ -6,10 +6,12 @@ import { resolve } from '$app/paths';
 import {
 	IconAbacus,
 	IconAiGateway,
+	IconAlertCircle,
 	IconAlertOctagon,
 	IconAlertTriangle,
 	IconArrowRightToArc,
 	IconArrowsJoin2,
+	IconBarrierBlock,
 	IconBolt,
 	IconBuildings,
 	IconChartArcs,
@@ -430,6 +432,16 @@ export const navGroups: NavGroup[] = [
 					resolve('/project/[projectId=integer]/coordination/collisions', { projectId })
 			},
 			{
+				id: 'sites',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/coordination/sites',
+				permissionKey: '/coordination/sites',
+				label: () => m.nav_sites(),
+				icon: IconBarrierBlock,
+				href: (projectId) =>
+					resolve('/project/[projectId=integer]/coordination/sites', { projectId })
+			},
+			{
 				id: 'netinfo',
 				scope: 'project',
 				routeId: '/project/[projectId=integer]/netinfo',
@@ -437,6 +449,16 @@ export const navGroups: NavGroup[] = [
 				label: () => m.netinfo_title(),
 				icon: IconMapDown,
 				href: (projectId) => resolve('/project/[projectId=integer]/netinfo', { projectId })
+			},
+			{
+				id: 'incidents',
+				scope: 'project',
+				routeId: '/project/[projectId=integer]/coordination/incidents',
+				permissionKey: '/coordination/incidents',
+				label: () => m.nav_incidents(),
+				icon: IconAlertCircle,
+				href: (projectId) =>
+					resolve('/project/[projectId=integer]/coordination/incidents', { projectId })
 			}
 		]
 	},

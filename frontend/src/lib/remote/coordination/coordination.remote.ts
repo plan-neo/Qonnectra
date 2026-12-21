@@ -1,7 +1,10 @@
 import type {
 	CollisionResult,
 	CoLocationResult,
-	DistanceRule
+	ConstructionSite,
+	DistanceRule,
+	Incident,
+	SiteOverview
 } from '$lib/coordination/coordination-data';
 import { command, query } from '$app/server';
 import { API_URL } from '$env/static/private';
@@ -12,6 +15,8 @@ import { djangoHeaders } from '$lib/remote/shared/remote-auth';
 
 const BASE = `${API_URL}coordination/`;
 const UtilitySchema = v.picklist(['fiber', 'water', 'sewer', 'heat']);
+const UuidSchema = v.pipe(v.string(), v.uuid());
+const GeometrySchema = v.record(v.string(), v.unknown());
 
 async function getJson<T>(url: string | URL, message: string): Promise<T> {
 	const response = await fetch(url, { headers: djangoHeaders() });
@@ -79,4 +84,103 @@ export const updateDistanceRule = command(
 	v.object({ id: v.number(), minDistance: v.pipe(v.number(), v.minValue(0)) }),
 	async ({ id, minDistance }): Promise<DistanceRule> =>
 		sendJson(`${BASE}rules/${id}/`, 'PATCH', { min_distance: minDistance }, 'Failed to save rule')
+);
+
+/** Construction sites of a project. */
+export const getSites = query(
+	v.string(),
+	async (projectId): Promise<ConstructionSite[]> =>
+		getJson(`${BASE}sites/?project=${encodeURIComponent(projectId)}`, 'Failed to load sites')
+);
+
+/** Affected lines, open incidents and conflicting sites per site. */
+export const getSiteOverview = query(
+	v.string(),
+	async (projectId): Promise<SiteOverview[]> =>
+		getJson(
+			`${BASE}sites/overview/?project=${encodeURIComponent(projectId)}`,
+			'Failed to load site overview'
+		)
+);
+
+const SiteSchema = v.object({
+	uuid: v.optional(UuidSchema),
+	project: v.number(),
+	name: v.pipe(v.string(), v.nonEmpty()),
+	description: v.optional(v.string(), ''),
+	utilities: v.pipe(v.array(UtilitySchema), v.minLength(1)),
+	status: v.picklist(['planned', 'active', 'done']),
+	start_date: v.string(),
+	end_date: v.string(),
+	company: v.optional(v.string(), ''),
+	geometry: GeometrySchema
+});
+
+/** Creates or updates a construction site. */
+export const saveSite = command(
+	SiteSchema,
+	async ({ uuid, ...body }): Promise<ConstructionSite> =>
+		uuid
+			? sendJson(`${BASE}sites/${uuid}/`, 'PATCH', body, 'Failed to save site')
+			: sendJson(`${BASE}sites/`, 'POST', body, 'Failed to save site')
+);
+
+/** Deletes a construction site. */
+export const deleteSite = command(
+	UuidSchema,
+	async (uuid): Promise<null> =>
+		sendJson(`${BASE}sites/${uuid}/`, 'DELETE', undefined, 'Failed to delete site')
+);
+
+/** Fault reports of a project. */
+export const getIncidents = query(
+	v.string(),
+	async (projectId): Promise<Incident[]> =>
+		getJson(
+			`${BASE}incidents/?project=${encodeURIComponent(projectId)}`,
+			'Failed to load incidents'
+		)
+);
+
+/** Categories per utility. */
+export const getIncidentCategories = query(
+	async (): Promise<Record<string, string[]>> =>
+		getJson(`${BASE}incidents/categories/`, 'Failed to load categories')
+);
+
+const IncidentSchema = v.object({
+	uuid: v.optional(UuidSchema),
+	project: v.number(),
+	utility: UtilitySchema,
+	category: v.pipe(v.string(), v.nonEmpty()),
+	priority: v.picklist(['low', 'medium', 'high', 'critical']),
+	title: v.pipe(v.string(), v.nonEmpty()),
+	description: v.optional(v.string(), ''),
+	address: v.optional(v.string(), ''),
+	geometry: GeometrySchema
+});
+
+/** Creates or updates a fault report. */
+export const saveIncident = command(
+	IncidentSchema,
+	async ({ uuid, ...body }): Promise<Incident> =>
+		uuid
+			? sendJson(`${BASE}incidents/${uuid}/`, 'PATCH', body, 'Failed to save incident')
+			: sendJson(`${BASE}incidents/`, 'POST', body, 'Failed to save incident')
+);
+
+/** Adds a comment and/or status change to a fault report. */
+export const addIncidentEvent = command(
+	v.object({
+		uuid: UuidSchema,
+		text: v.optional(v.string(), ''),
+		status: v.optional(v.picklist(['new', 'in_progress', 'resolved', 'closed']))
+	}),
+	async ({ uuid, text, status }): Promise<Incident> =>
+		sendJson(
+			`${BASE}incidents/${uuid}/events/`,
+			'POST',
+			{ text, status: status ?? '' },
+			'Failed to save entry'
+		)
 );

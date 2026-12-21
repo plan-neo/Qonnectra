@@ -1,7 +1,9 @@
 """API of the cross-utility coordination (mounted at ``/api/v1/coordination/``)."""
 
 from django.db import DatabaseError
+from django.utils import timezone
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -10,8 +12,46 @@ from apps.api.guards import audit, is_timeout, statement_timeout
 from apps.api.permissions import RoleBasedPermission
 
 from . import services
-from .models import DistanceRule
-from .serializers import DistanceRuleSerializer
+from .models import ConstructionSite, DistanceRule, Incident, IncidentEvent
+from .serializers import (
+    ConstructionSiteSerializer,
+    DistanceRuleSerializer,
+    IncidentEventSerializer,
+    IncidentSerializer,
+)
+
+CATEGORIES = {
+    "fiber": [
+        "Kabelschaden",
+        "Rohrschaden",
+        "Ausfall Hausanschluss",
+        "Ausfall Verteiler",
+        "Sonstiges",
+    ],
+    "water": [
+        "Rohrbruch",
+        "Leckage",
+        "Druckabfall",
+        "Trübung/Qualität",
+        "Armatur defekt",
+        "Sonstiges",
+    ],
+    "sewer": [
+        "Verstopfung",
+        "Rückstau",
+        "Einsturz/Absackung",
+        "Geruch",
+        "Schachtdeckel",
+        "Sonstiges",
+    ],
+    "heat": [
+        "Leckage",
+        "Druckabfall",
+        "Temperatur zu niedrig",
+        "Station defekt",
+        "Sonstiges",
+    ],
+}
 
 
 def _project(request):
@@ -128,3 +168,105 @@ class DistanceRuleViewSet(viewsets.ModelViewSet):
             rule=f"{rule.utility_a}-{rule.utility_b}",
             min_distance=rule.min_distance,
         )
+
+
+class ProjectScopedViewSet(viewsets.ModelViewSet):
+    """Lists filtered by ``?project=``; deletions go to the audit log."""
+
+    permission_classes = [IsAuthenticated, RoleBasedPermission]
+    pagination_class = None
+
+    def perform_destroy(self, instance):
+        audit(
+            self.request,
+            f"{instance._meta.verbose_name} gelöscht",
+            uuid=str(instance.pk),
+            name=str(instance),
+            project=instance.project_id,
+        )
+        instance.delete()
+
+    def get_queryset(self):
+        queryset = self.queryset.all()
+        project = _project(self.request)
+        if project is not None:
+            queryset = queryset.filter(project_id=project)
+        return queryset
+
+
+class ConstructionSiteViewSet(ProjectScopedViewSet):
+    """Construction sites (Baumaßnahmen)."""
+
+    serializer_class = ConstructionSiteSerializer
+    queryset = ConstructionSite.objects.all()
+
+    @action(detail=False, methods=["get"])
+    def overview(self, request):
+        """Affected lines, open incidents and conflicting sites per site."""
+        project = _project(request)
+        if project is None:
+            return _bad("project is required")
+        return Response(services.site_overview(project))
+
+
+class IncidentViewSet(ProjectScopedViewSet):
+    """Fault reports (Störungsmeldungen)."""
+
+    serializer_class = IncidentSerializer
+    queryset = Incident.objects.select_related("reported_by").prefetch_related(
+        "events__user"
+    )
+
+    def perform_create(self, serializer):
+        incident = serializer.save(reported_by=self.request.user)
+        IncidentEvent.objects.create(
+            incident=incident, user=self.request.user, status=incident.status, text=""
+        )
+
+    def perform_update(self, serializer):
+        before = self.get_object().status
+        incident = serializer.save()
+        if incident.status != before:
+            self._status_changed(incident, before, "")
+
+    def _status_changed(self, incident, before, text):
+        if incident.status in (Incident.Status.RESOLVED, Incident.Status.CLOSED):
+            if not incident.resolved_at:
+                incident.resolved_at = timezone.now()
+                incident.save(update_fields=["resolved_at"])
+        elif incident.resolved_at:
+            incident.resolved_at = None
+            incident.save(update_fields=["resolved_at"])
+        IncidentEvent.objects.create(
+            incident=incident, user=self.request.user, status=incident.status, text=text
+        )
+
+    @action(detail=True, methods=["post"])
+    def events(self, request, pk=None):
+        """Add a comment and/or change the status."""
+        incident = self.get_object()
+        text = str(request.data.get("text") or "").strip()[:5000]
+        new_status = str(request.data.get("status") or "")
+        if new_status and new_status not in Incident.Status.values:
+            return _bad("unknown status")
+        if not text and (not new_status or new_status == incident.status):
+            return _bad("text or a new status is required")
+        if new_status and new_status != incident.status:
+            before = incident.status
+            incident.status = new_status
+            incident.save(update_fields=["status"])
+            self._status_changed(incident, before, text)
+        else:
+            IncidentEvent.objects.create(
+                incident=incident, user=request.user, text=text
+            )
+        incident.refresh_from_db()
+        return Response(IncidentSerializer(incident).data)
+
+    @action(detail=False, methods=["get"])
+    def categories(self, request):
+        """Categories per utility."""
+        return Response(CATEGORIES)
+
+
+__all__ = ["IncidentEventSerializer"]

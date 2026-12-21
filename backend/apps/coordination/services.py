@@ -7,15 +7,18 @@ All analyses work on the line networks of a project in the project SRID
   others, i.e. where trenches could be shared (Mitverlegung).
 * :func:`collisions` - pairs of lines of two utilities closer than the
   minimum distance of their :class:`~apps.coordination.models.DistanceRule`.
+* :func:`site_overview` - per construction site: affected lines, open
+  incidents and other sites at the same place and time.
 """
 
 from __future__ import annotations
 
 import json
+from datetime import date
 
 from django.db import connection
 
-from .models import DistanceRule
+from .models import ConstructionSite, DistanceRule
 
 UTILITIES = ("fiber", "water", "sewer", "heat")
 
@@ -261,3 +264,69 @@ def collisions(project: int, min_parallel: float = 2.0, service: bool = False) -
             }
         )
     return {"features": features, "summary": summary}
+
+
+def network_lengths_in(project: int, polygon_wkt: str, srid: int) -> dict[str, float]:
+    """Length of every utility network inside a polygon, in metres."""
+    result = {}
+    for utility in UTILITIES:
+        sql = f"""
+            SELECT COALESCE(SUM(ST_Length(ST_Intersection(geom, area))), 0)
+            FROM ({_source(utility)}) s,
+                 (SELECT ST_GeomFromText(%(wkt)s, %(srid)s) AS area) x
+            WHERE ST_Intersects(geom, area)
+        """
+        with connection.cursor() as cursor:
+            cursor.execute(sql, {"project": project, "wkt": polygon_wkt, "srid": srid})
+            result[utility] = round(cursor.fetchone()[0], 1)
+    return result
+
+
+def _overlaps(a_start: date, a_end: date, b_start: date, b_end: date) -> bool:
+    return a_start <= b_end and b_start <= a_end
+
+
+def site_overview(project: int, proximity: float = 20.0) -> list[dict]:
+    """Construction sites with affected lines, incidents and conflicts.
+
+    Two sites conflict when they lie within ``proximity`` metres of each other
+    and their time spans overlap: then they should be coordinated (one open
+    trench instead of two).
+    """
+    sites = list(ConstructionSite.objects.filter(project_id=project))
+    result = []
+    for site in sites:
+        others = []
+        for other in sites:
+            if other.pk == site.pk:
+                continue
+            if not _overlaps(
+                site.start_date, site.end_date, other.start_date, other.end_date
+            ):
+                continue
+            if site.geom.distance(other.geom) <= proximity:
+                others.append(
+                    {
+                        "uuid": str(other.pk),
+                        "name": other.name,
+                        "utilities": other.utilities,
+                        "start_date": other.start_date.isoformat(),
+                        "end_date": other.end_date.isoformat(),
+                    }
+                )
+        from .models import Incident
+
+        incidents = Incident.objects.filter(
+            project_id=project,
+            status__in=[Incident.Status.NEW, Incident.Status.IN_PROGRESS],
+            geom__intersects=site.geom,
+        ).count()
+        result.append(
+            {
+                "uuid": str(site.pk),
+                "lengths": network_lengths_in(project, site.geom.wkt, site.geom.srid),
+                "open_incidents": incidents,
+                "conflicts": others,
+            }
+        )
+    return result
